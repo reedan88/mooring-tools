@@ -9,6 +9,7 @@ VARIABLE_ATTRS = {
     "sea_water_practical_salinity": {"units": "1", "long_name": "Sea Water Practical Salinity"},
     "sea_water_pressure": {"units": "dbar", "long_name": "Sea Water Pressure"},
     "oxygen_concentration_corrected": {"units": "umol kg-1", "long_name": "Corrected Dissolved Oxygen Concentration"},
+    "sea_water_density": {"units": "kg m-3", "long_name": "Sea Water Density"}
 }
 
 # Attributes that describe the statistic that was computed
