@@ -1,6 +1,6 @@
 [project]
 name = "mooring-tools"
-version = "0.1.0"
+version = "0.1.1"
 description = "Tools for calculating and plotting statistics from OOI moorings"
 readme = "README.md"
 authors = [
