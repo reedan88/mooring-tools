@@ -24,7 +24,24 @@ FLAG_ATTRS = {"units": "1", "comment": "Indicates whether a value was observed (
 
 def flag_and_flatten(stats: pd.DataFrame, was_filled: pd.DataFrame, keep_vars: list[str]) -> pd.DataFrame:
     """Restrict to `keep_vars`, add a modeled_flag per variable, and flatten
-    the 2-level (variable, stat) columns into single flat names."""
+    the 2-level (variable, stat) columns into single flat names.
+    
+    Parameters
+    ----------
+    stats : pd.DataFrame
+        A dataframe with the computed median and median absolute deviations per
+        scalar variable, per burst
+    was_filled : pd.DataFrame
+        A dataframe with flags indicating what values are modeled and what values are observed
+    keep_vars : list[str]
+        A list of variables to keep from the statistics dataframe.
+
+    Returns
+    -------
+    pd.DataFrame
+        A dataframe with the keep_vars variables and flagged with if the are
+        modeled or observed
+    """
     stats = stats.loc[:, keep_vars].copy()
     for var in keep_vars:
         stats[(var, "modeled_flag")] = was_filled[var].astype(int)
